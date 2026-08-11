@@ -34,7 +34,7 @@ function App() {
         className="hero"
         id="home"
         style={{
-          backgroundImage: `url(${heroImage})`,
+          backgroundImage: `url(${salonImage})`,
         }}
       >
         <div className="hero-content">
