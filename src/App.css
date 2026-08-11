@@ -79,27 +79,27 @@ a {
 /* HERO */
 
 .hero {
-  min-height: 80vh;
+  min-height: 100vh;
   padding: 70px 7%;
-  display: flex;
-  align-items: center;
-  background-image: linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.15) 100%), url('./assets/images/salon-interior.png');
+  display: grid;
+  place-items: center;
+  position: relative;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  position: relative;
 }
 
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(8, 8, 8, 0.55);
+  z-index: 0;
 }
 
 .hero-content {
   position: relative;
-  max-width: 600px;
+  max-width: 650px;
   z-index: 1;
 }
 
@@ -112,7 +112,7 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(50px, 6vw, 85px);
+  font-size: clamp(50px, 6vw, 90px);
   line-height: 0.95;
   margin-bottom: 30px;
   color: white;
@@ -131,16 +131,37 @@ a {
 
 .hero-buttons {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 32px;
+  min-width: 190px;
+  font-size: 15px;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  background: #1b1817;
+  color: white;
 }
 
 .secondary-button {
-  padding: 13px 25px;
-  border: 1px solid #2d2422;
-  color: inherit;
-  font-size: 14px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  opacity: 0.9;
 }
 
 /* PLACEHOLDERS */
@@ -383,8 +404,7 @@ footer p {
   }
 
   .hero {
-    flex-direction: column;
-    justify-content: center;
+    grid-template-columns: 1fr;
     min-height: 70vh;
     padding: 40px 5%;
     text-align: left;
@@ -394,10 +414,31 @@ footer p {
     max-width: 100%;
   }
 
-  .service-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .about {
+    grid-template-columns: 1fr;
+    gap: 50px;
   }
 
+  .about-image {
+    height: auto;
+    width: 100%;
+  }
+
+  .about-image img {
+    height: auto;
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+
+  .about h2 {
+    font-size: clamp(28px, 6vw, 45px);
+  }
+
+  .service-grid,
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -434,6 +475,26 @@ footer p {
 
   .hero-buttons a {
     text-align: center;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image {
+    height: auto;
+    width: 100%;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+
+  .about-content {
+    max-width: 100%;
   }
 
   .service-grid,

@@ -1,4 +1,5 @@
 import "./App.css";
+import heroImage from "./assets/images/hero-salon.png";
 import hairStylingImage from "./assets/images/hair-styling.png";
 import braidingImage from "./assets/images/braiding.png";
 import nailsImage from "./assets/images/nails.png";
@@ -33,7 +34,7 @@ function App() {
         className="hero"
         id="home"
         style={{
-          backgroundImage: `url(${salonImage})`,
+          backgroundImage: `url(${heroImage})`,
         }}
       >
         <div className="hero-content">
