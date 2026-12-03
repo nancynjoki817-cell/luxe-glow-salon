@@ -1,27 +1,41 @@
+import { useState } from "react";
 import "./App.css";
-import heroImage from "./assets/images/hero-salon.png";
-import hairStylingImage from "./assets/images/hair-styling.png";
-import braidingImage from "./assets/images/braiding.png";
-import nailsImage from "./assets/images/nails.png";
-import makeupImage from "./assets/images/makeup.png";
-import beautyImage from "./assets/images/beauty.png";
-import salonImage from "./assets/images/salon-interior.png";
+const heroImage = "/images/hero-salon.webp";
+const hairStylingImage = "/images/hair-styling.webp";
+const braidingImage = "/images/braiding.webp";
+const nailsImage = "/images/nails.webp";
+const makeupImage = "/images/makeup.webp";
+const beautyImage = "/images/beauty.webp";
+const salonImage = "/images/salon-interior.webp";
 
 
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="app">
       {/* Navigation */}
       <header className="navbar">
         <div className="logo">LUXE <span>GLOW</span></div>
 
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+        </button>
+
+        <nav id="primary-navigation" className={menuOpen ? "is-open" : ""}>
+          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </nav>
 
         <a href="#booking" className="nav-button">
@@ -66,7 +80,7 @@ function App() {
       {/* About */}
       <section className="about section" id="about">
         <div className="about-image">
-          <img src={salonImage} alt="Salon interior at Luxe Glow Salon" />
+          <img src={salonImage} alt="Salon interior at Luxe Glow Salon" loading="lazy" decoding="async" />
         </div>
 
         <div className="about-content">
@@ -149,7 +163,7 @@ function App() {
 
         <div className="gallery-grid">
   <div className="gallery-item">
-    <img src={hairStylingImage} alt="Hair styling at Luxe Glow Salon" />
+    <img src={hairStylingImage} alt="Hair styling at Luxe Glow Salon" loading="lazy" decoding="async" />
     <span>Hair Styling</span>
   </div>
 
@@ -157,6 +171,8 @@ function App() {
   <img
     src={braidingImage}
     alt="Braiding with Darling hair extensions at Luxe Glow Salon"
+    loading="lazy"
+    decoding="async"
   />
   <span>Braiding</span>
 </div>
@@ -164,6 +180,8 @@ function App() {
   <img
     src={nailsImage}
     alt="Nails at Luxe Glow Salon"
+    loading="lazy"
+    decoding="async"
   />
   <span>Nails</span>
 </div>
@@ -171,6 +189,8 @@ function App() {
   <img
     src={makeupImage}
     alt="Makeup at Luxe Glow Salon"
+    loading="lazy"
+    decoding="async"
   />
   <span>Makeup</span>
 </div>
@@ -178,6 +198,8 @@ function App() {
   <img
     src={beautyImage}
     alt="Beauty treatments at Luxe Glow Salon"
+    loading="lazy"
+    decoding="async"
   />
   <span>Beauty</span>
 </div>
@@ -185,6 +207,8 @@ function App() {
   <img
     src={salonImage}
     alt="Our salon at Luxe Glow Salon"
+    loading="lazy"
+    decoding="async"
   />
   <span>Our Salon</span>
 </div>

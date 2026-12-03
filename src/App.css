@@ -398,9 +398,50 @@ footer p {
 
 /* RESPONSIVE */
 
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: #2d2422;
+  cursor: pointer;
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  padding: 8px;
+}
+
 @media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    position: sticky;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
   .navbar nav {
     display: none;
+    order: 3;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 0 12px;
+  }
+
+  .navbar nav.is-open {
+    display: flex;
+  }
+
+  .navbar nav a {
+    padding: 12px 4px;
   }
 
   .hero {
@@ -456,6 +497,20 @@ footer p {
 
   .nav-button {
     padding: 11px 15px;
+    font-size: 13px;
+  }
+
+  .navbar .logo {
+    font-size: 18px;
+  }
+
+  .menu-toggle {
+    font-size: 25px;
+  }
+
+  .section {
+    padding-top: 70px;
+    padding-bottom: 70px;
   }
 
   .hero,
@@ -500,6 +555,18 @@ footer p {
   .service-grid,
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: auto;
+  }
+
+  .contact-details {
+    overflow-wrap: anywhere;
+  }
+
+  form button {
+    width: 100%;
   }
 
   .gallery-item {
